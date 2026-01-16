@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Wine Cultivator Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; }
+        input { width: 100%; padding: 8px; margin: 5px 0; }
+        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        .result { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <h2>Wine Cultivator Origin Prediction</h2>
+    <form method="POST">
+        <label>Input Wine Features:</label>
+        {% for i in range(13) %}
+        <input type="number" step="any" name="f{{i}}" placeholder="Feature {{i+1}}" required>
+        {% endfor %}
+        <button type="submit">Predict</button>
+    </form>
+    {% if prediction %}
+    <div class="result">{{ prediction }}</div>
+    {% endif %}
+</body>
+</html>
